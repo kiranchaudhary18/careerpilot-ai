@@ -1,5 +1,6 @@
 """Application configuration loaded from environment variables."""
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -179,29 +180,30 @@ class Settings(BaseSettings):
         """Return maximum allowed upload size in bytes."""
         return self.max_upload_size_mb * 1024 * 1024
 
-    @property
-    def resolved_storage_dir(self) -> Path:
-        """Resolve upload storage path safely relative to backend root."""
-        path = Path(self.storage_dir)
+    @staticmethod
+    def _resolve_storage_dir(raw: str) -> Path:
+        """Resolve storage directory; use writable /tmp on Vercel serverless runtime."""
+        path = Path(raw)
         if not path.is_absolute():
+            if os.environ.get("VERCEL") == "1":
+                return (Path("/tmp/careerpilot_storage") / path).resolve()
             path = BACKEND_ROOT / path
         return path.resolve()
+
+    @property
+    def resolved_storage_dir(self) -> Path:
+        """Resolve upload storage path safely relative to backend root (or /tmp on Vercel)."""
+        return self._resolve_storage_dir(self.storage_dir)
 
     @property
     def resolved_rag_storage_dir(self) -> Path:
-        """Resolve RAG document storage path safely relative to backend root."""
-        path = Path(self.rag_storage_dir)
-        if not path.is_absolute():
-            path = BACKEND_ROOT / path
-        return path.resolve()
+        """Resolve RAG document storage path safely relative to backend root (or /tmp on Vercel)."""
+        return self._resolve_storage_dir(self.rag_storage_dir)
 
     @property
     def resolved_export_storage_dir(self) -> Path:
-        """Resolve approved resume export storage path safely relative to backend root."""
-        path = Path(self.export_storage_dir)
-        if not path.is_absolute():
-            path = BACKEND_ROOT / path
-        return path.resolve()
+        """Resolve approved resume export storage path safely relative to backend root (or /tmp on Vercel)."""
+        return self._resolve_storage_dir(self.export_storage_dir)
 
     @staticmethod
     def _normalize_db_url(raw_url: str) -> str:

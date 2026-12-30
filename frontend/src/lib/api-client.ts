@@ -27,7 +27,13 @@ export function invalidateApiCache(pathPrefix?: string): void {
 
 export function getApiBaseUrl(): string {
   const configured = process.env.NEXT_PUBLIC_API_URL?.trim();
-  return (configured || "http://localhost:8000").replace(/\/+$/, "");
+  if (!configured) {
+    return "http://localhost:8000";
+  }
+  if (configured === "/" || configured.toLowerCase() === "same-origin") {
+    return "";
+  }
+  return configured.replace(/\/+$/, "");
 }
 
 export function getStoredToken(): string | null {
@@ -177,7 +183,7 @@ export async function apiRequest<T>(
         throw err;
       }
       throw new ApiError(
-        `Unable to reach backend API at ${getApiBaseUrl()}. Make sure the FastAPI server is running.`,
+        `Unable to reach backend API${getApiBaseUrl() ? ` at ${getApiBaseUrl()}` : ""}. Make sure the FastAPI server is running.`,
         0
       );
     }
@@ -245,7 +251,7 @@ export async function apiDownloadBlob(
     response = await fetch(url, { method: "GET", headers: reqHeaders });
   } catch {
     throw new ApiError(
-      `Unable to reach backend API at ${getApiBaseUrl()}.`,
+      `Unable to reach backend API${getApiBaseUrl() ? ` at ${getApiBaseUrl()}` : ""}.`,
       0
     );
   }
@@ -310,7 +316,7 @@ export async function streamAssistantChatSSE(
     });
   } catch {
     throw new ApiError(
-      `Unable to reach assistant streaming endpoint at ${getApiBaseUrl()}.`,
+      `Unable to reach assistant streaming endpoint${getApiBaseUrl() ? ` at ${getApiBaseUrl()}` : ""}.`,
       0
     );
   }
