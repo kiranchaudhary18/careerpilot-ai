@@ -65,8 +65,6 @@ careerpilot-ai/
 │       ├── lib/                # API client (dedup/TTL cache), auth context, voice services
 │       └── types/              # Shared TypeScript API interfaces
 ├── .github/workflows/          # Backend CI pipeline
-├── JOBICY_API_INTEGRATION_DOCUMENTATION.md
-├── PERFORMANCE_OPTIMIZATION_REPORT.md
 └── README.md
 ```
 
@@ -159,9 +157,10 @@ npm run build
 
 ## Documentation
 
-- [Jobicy & Multi-Provider API Integration](JOBICY_API_INTEGRATION_DOCUMENTATION.md)
-- [Performance Optimization Report](PERFORMANCE_OPTIMIZATION_REPORT.md)
 - [Groq LLM Migration Notes](backend/GROQ_INTEGRATION_DOCUMENTATION.md)
+- [AI Engine Architecture](backend/docs/AI_ENGINE.md)
+- [Job Matching Guide](backend/docs/JOB_MATCHING.md)
+- [Agentic Assistant Guide](backend/docs/AGENTIC_ASSISTANT.md)
 
 ---
 
