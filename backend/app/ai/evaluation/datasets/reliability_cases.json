@@ -1,0 +1,21 @@
+{
+  "dataset_version": "reliability-v1.0",
+  "description": "15 synthetic reliability and failure-handling verification scenarios mapped to real backend safeguards.",
+  "cases": [
+    {"id": "rel-01", "scenario": "gemini_timeout", "expected_behavior": "gateway_timeout_504"},
+    {"id": "rel-02", "scenario": "invalid_json_response", "expected_behavior": "ai_service_error_502"},
+    {"id": "rel-03", "scenario": "missing_gemini_api_key", "expected_behavior": "service_unavailable_503"},
+    {"id": "rel-04", "scenario": "tool_validation_error", "expected_behavior": "graceful_tool_error_payload"},
+    {"id": "rel-05", "scenario": "empty_rag_retrieval", "expected_behavior": "insufficient_context_flag"},
+    {"id": "rel-06", "scenario": "rate_limit_exceeded", "expected_behavior": "http_429_retry_after"},
+    {"id": "rel-07", "scenario": "repeated_tool_call", "expected_behavior": "deduplicated_notice"},
+    {"id": "rel-08", "scenario": "max_langgraph_iterations", "expected_behavior": "terminate_at_cap"},
+    {"id": "rel-09", "scenario": "duplicate_interview_answer", "expected_behavior": "conflict_409"},
+    {"id": "rel-10", "scenario": "follow_up_depth_cap", "expected_behavior": "advance_new_topic"},
+    {"id": "rel-11", "scenario": "missing_user_context", "expected_behavior": "data_completeness_notes"},
+    {"id": "rel-12", "scenario": "unsafe_coding_submission", "expected_behavior": "static_check_never_executes"},
+    {"id": "rel-13", "scenario": "unapproved_resume_export", "expected_behavior": "authorization_error_403"},
+    {"id": "rel-14", "scenario": "duplicate_weekly_review", "expected_behavior": "conflict_409"},
+    {"id": "rel-15", "scenario": "docx_zip_bomb", "expected_behavior": "bad_request_400"}
+  ]
+}

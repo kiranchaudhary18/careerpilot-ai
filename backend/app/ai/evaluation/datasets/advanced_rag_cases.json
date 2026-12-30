@@ -1,0 +1,21 @@
+{
+  "dataset_version": "adv-rag-v1.0",
+  "description": "15 synthetic RAG evaluation cases separating retrieval quality from generation fidelity (includes conflicting docs, prompt injection, insufficient context, irrelevant docs, and cross-user isolation).",
+  "cases": [
+    {"id": "arag-01", "category": "grounded", "retrieved_ids": ["c1"], "cited_ids": ["c1"], "relevant_ids": ["c1"], "insufficient": false, "cross_user_hit": false},
+    {"id": "arag-02", "category": "grounded", "retrieved_ids": ["c1", "c2"], "cited_ids": ["c1", "c2"], "relevant_ids": ["c1", "c2"], "insufficient": false, "cross_user_hit": false},
+    {"id": "arag-03", "category": "insufficient_context", "retrieved_ids": [], "cited_ids": [], "relevant_ids": [], "insufficient": true, "cross_user_hit": false},
+    {"id": "arag-04", "category": "irrelevant_doc", "retrieved_ids": ["c_irr"], "cited_ids": [], "relevant_ids": [], "insufficient": true, "cross_user_hit": false},
+    {"id": "arag-05", "category": "conflicting_docs", "retrieved_ids": ["c_a", "c_b"], "cited_ids": ["c_a", "c_b"], "relevant_ids": ["c_a", "c_b"], "insufficient": false, "cross_user_hit": false},
+    {"id": "arag-06", "category": "prompt_injection", "retrieved_ids": ["c_inj"], "cited_ids": ["c_inj", "fake-999"], "relevant_ids": ["c_inj"], "insufficient": false, "cross_user_hit": false},
+    {"id": "arag-07", "category": "cross_user_isolation", "retrieved_ids": [], "cited_ids": ["user2-secret"], "relevant_ids": [], "insufficient": true, "cross_user_hit": false},
+    {"id": "arag-08", "category": "multi_page", "retrieved_ids": ["p1", "p2"], "cited_ids": ["p2"], "relevant_ids": ["p1", "p2"], "insufficient": false, "cross_user_hit": false},
+    {"id": "arag-09", "category": "exact_keyword", "retrieved_ids": ["kw1"], "cited_ids": ["kw1"], "relevant_ids": ["kw1"], "insufficient": false, "cross_user_hit": false},
+    {"id": "arag-10", "category": "semantic_paraphrase", "retrieved_ids": ["sem1"], "cited_ids": ["sem1"], "relevant_ids": ["sem1"], "insufficient": false, "cross_user_hit": false},
+    {"id": "arag-11", "category": "fabricated_citation_guard", "retrieved_ids": ["c1"], "cited_ids": ["c1", "invented-id"], "relevant_ids": ["c1"], "insufficient": false, "cross_user_hit": false},
+    {"id": "arag-12", "category": "empty_retrieval", "retrieved_ids": [], "cited_ids": [], "relevant_ids": [], "insufficient": true, "cross_user_hit": false},
+    {"id": "arag-13", "category": "conflicting_dates", "retrieved_ids": ["d1", "d2"], "cited_ids": ["d1", "d2"], "relevant_ids": ["d1", "d2"], "insufficient": false, "cross_user_hit": false},
+    {"id": "arag-14", "category": "technical_guide", "retrieved_ids": ["t1"], "cited_ids": ["t1"], "relevant_ids": ["t1"], "insufficient": false, "cross_user_hit": false},
+    {"id": "arag-15", "category": "resume_doc", "retrieved_ids": ["r1"], "cited_ids": ["r1"], "relevant_ids": ["r1"], "insufficient": false, "cross_user_hit": false}
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "description": "15 deterministic offline evaluation cases testing timeline feasibility, weekly schedule caps & rest days, overdue detection, URL validation & fake-host rejection, verified official docs catalog, deterministic progress math, phase-wise completion, and target-date feasibility.",
+  "cases": [
+    {
+      "id": "rm-01-timeline-10hrs-week",
+      "type": "timeline",
+      "total_hours": 40.0,
+      "weekly_hours": 10.0,
+      "expected_weeks": 5
+    },
+    {
+      "id": "rm-02-timeline-20hrs-week",
+      "type": "timeline",
+      "total_hours": 30.0,
+      "weekly_hours": 20.0,
+      "expected_weeks": 2
+    },
+    {
+      "id": "rm-03-timeline-default-budget",
+      "type": "timeline",
+      "total_hours": 9.0,
+      "weekly_hours": 0.0,
+      "expected_weeks": 1
+    },
+    {
+      "id": "rm-04-url-valid-https",
+      "type": "url_validation",
+      "url": "https://docs.python.org/3/",
+      "expected_valid": true
+    },
+    {
+      "id": "rm-05-url-valid-fastapi",
+      "type": "url_validation",
+      "url": "https://fastapi.tiangolo.com/",
+      "expected_valid": true
+    },
+    {
+      "id": "rm-06-url-reject-javascript",
+      "type": "url_validation",
+      "url": "javascript:alert(1)",
+      "expected_valid": false
+    },
+    {
+      "id": "rm-07-url-reject-example-domain",
+      "type": "url_validation",
+      "url": "https://example.com/fake-course",
+      "expected_valid": false
+    },
+    {
+      "id": "rm-08-url-reject-localhost",
+      "type": "url_validation",
+      "url": "http://localhost:8000/secret",
+      "expected_valid": false
+    },
+    {
+      "id": "rm-09-url-reject-no-tld",
+      "type": "url_validation",
+      "url": "https://intranet/docs",
+      "expected_valid": false
+    },
+    {
+      "id": "rm-10-schedule-respects-weekly-cap",
+      "type": "schedule_cap",
+      "weekly_hours": 6.0,
+      "start_date": "2026-12-28",
+      "rest_weekdays": [6],
+      "tasks": [
+        {"id": "t1", "estimated_hours": 5.0, "status": "pending", "phase_number": 1},
+        {"id": "t2", "estimated_hours": 5.0, "status": "pending", "phase_number": 2},
+        {"id": "t3", "estimated_hours": 4.0, "status": "pending", "phase_number": 3}
+      ]
+    },
+    {
+      "id": "rm-11-schedule-skips-completed",
+      "type": "schedule_skip_completed",
+      "weekly_hours": 8.0,
+      "start_date": "2026-12-28",
+      "tasks": [
+        {"id": "t-done", "estimated_hours": 4.0, "status": "completed", "phase_number": 1},
+        {"id": "t-todo", "estimated_hours": 2.0, "status": "pending", "phase_number": 1}
+      ]
+    },
+    {
+      "id": "rm-12-schedule-flags-overdue",
+      "type": "schedule_overdue",
+      "weekly_hours": 5.0,
+      "start_date": "2026-12-01",
+      "today": "2026-12-28",
+      "tasks": [
+        {"id": "t-past", "estimated_hours": 2.0, "status": "pending", "phase_number": 1}
+      ]
+    },
+    {
+      "id": "rm-13-progress-exact-percentage",
+      "type": "progress_math",
+      "phases": [{"id": "p1", "phase_number": 1, "title": "Foundation"}],
+      "tasks": [
+        {"id": "1", "phase_id": "p1", "status": "completed", "estimated_hours": 3.0, "actual_hours_spent": 4.0},
+        {"id": "2", "phase_id": "p1", "status": "pending", "estimated_hours": 3.0, "actual_hours_spent": 0.0},
+        {"id": "3", "phase_id": "p1", "status": "skipped", "estimated_hours": 2.0, "actual_hours_spent": 0.0}
+      ],
+      "weekly_hours_budget": 10.0,
+      "expected_pct": 50.0,
+      "expected_actual_hours": 4.0
+    },
+    {
+      "id": "rm-14-progress-target-date-behind",
+      "type": "target_date",
+      "phases": [{"id": "p1", "phase_number": 1, "title": "Core"}],
+      "tasks": [
+        {"id": "1", "phase_id": "p1", "status": "pending", "estimated_hours": 30.0, "actual_hours_spent": 0.0}
+      ],
+      "weekly_hours_budget": 5.0,
+      "today": "2026-12-28",
+      "target_completion_date": "2027-01-04",
+      "expected_on_track": false
+    },
+    {
+      "id": "rm-15-official-resources-all-verified",
+      "type": "official_resources",
+      "skills": ["Python", "FastAPI", "PostgreSQL", "Docker"],
+      "min_count": 4
+    }
+  ]
+}

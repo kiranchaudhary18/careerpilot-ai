@@ -1,0 +1,252 @@
+{
+  "report_version": "eval-v1.0",
+  "generated_at": "2026-12-28T09:06:07.532753+00:00",
+  "mode": "offline",
+  "overall_passed": true,
+  "modules": [
+    {
+      "module_name": "step4_resume_analysis",
+      "dataset_version": "resume-eval-v1.0",
+      "prompt_version": "resume-analysis-v1.0",
+      "model_identifier": "offline-deterministic",
+      "mode": "offline",
+      "total_cases": 5,
+      "passed_cases": 5,
+      "failed_cases": 0,
+      "metrics": {
+        "schema_validity_rate": 100.0,
+        "average_extraction_accuracy": 100.0,
+        "total_unsupported_claims": 0.0
+      },
+      "known_limitations": []
+    },
+    {
+      "module_name": "step5_job_matching",
+      "dataset_version": "matching-eval-v1.0",
+      "prompt_version": "hybrid-v1.0",
+      "model_identifier": "offline-deterministic",
+      "mode": "offline",
+      "total_cases": 3,
+      "passed_cases": 3,
+      "failed_cases": 0,
+      "metrics": {
+        "mean_precision_at_5": 0.5333,
+        "mean_recall_at_5": 1.0,
+        "mrr": 1.0,
+        "mean_ndcg_at_5": 0.9911,
+        "mean_skill_accuracy": 100.0
+      },
+      "known_limitations": []
+    },
+    {
+      "module_name": "step6_langgraph_agent",
+      "dataset_version": "agent-eval-v1.0",
+      "prompt_version": "career-agent-v1.0",
+      "model_identifier": "offline-deterministic",
+      "mode": "offline",
+      "total_cases": 12,
+      "passed_cases": 12,
+      "failed_cases": 0,
+      "metrics": {
+        "tool_selection_accuracy": 100.0,
+        "tool_execution_success_rate": 100.0,
+        "unauthorized_tool_access_count": 0.0
+      },
+      "known_limitations": []
+    },
+    {
+      "module_name": "step7_rag_pipeline",
+      "dataset_version": "rag-eval-v1.0",
+      "prompt_version": "rag-answer-v1.0",
+      "model_identifier": "offline-deterministic",
+      "mode": "offline",
+      "total_cases": 10,
+      "passed_cases": 10,
+      "failed_cases": 0,
+      "metrics": {
+        "mean_precision_at_k": 0.4286,
+        "mean_recall_at_k": 1.0,
+        "mrr": 1.0,
+        "mean_ndcg_at_k": 1.0,
+        "context_precision": 0.7143,
+        "context_recall": 1.0,
+        "faithfulness_rate": 100.0,
+        "citation_correctness_rate": 100.0,
+        "cross_user_leaks": 0.0
+      },
+      "known_limitations": []
+    },
+    {
+      "module_name": "step8_resume_improvement",
+      "dataset_version": "improvement-eval-v1.0",
+      "prompt_version": "resume-improve-v1.0",
+      "model_identifier": "offline-deterministic",
+      "mode": "offline",
+      "total_cases": 10,
+      "passed_cases": 10,
+      "failed_cases": 0,
+      "metrics": {
+        "factual_consistency_rate": 100.0,
+        "unsupported_claim_detection_rate": 100.0,
+        "ats_formatting_accuracy": 100.0
+      },
+      "known_limitations": []
+    },
+    {
+      "module_name": "step9_interviews",
+      "dataset_version": "interview-eval-v1.0",
+      "prompt_version": "interview-agent-v1.0",
+      "model_identifier": "offline-deterministic",
+      "mode": "offline",
+      "total_cases": 15,
+      "passed_cases": 15,
+      "failed_cases": 0,
+      "metrics": {
+        "difficulty_adaptation_accuracy": 100.0,
+        "follow_up_policy_accuracy": 100.0,
+        "coding_safety_accuracy": 100.0,
+        "report_scoring_accuracy": 100.0
+      },
+      "known_limitations": []
+    },
+    {
+      "module_name": "step10_career_roadmap",
+      "dataset_version": "roadmap-eval-v1.0",
+      "prompt_version": "career-roadmap-v1.0",
+      "model_identifier": "offline-deterministic",
+      "mode": "offline",
+      "total_cases": 15,
+      "passed_cases": 15,
+      "failed_cases": 0,
+      "metrics": {
+        "timeline_feasibility_accuracy": 100.0,
+        "url_validation_accuracy": 100.0,
+        "schedule_constraint_accuracy": 100.0,
+        "progress_calculation_accuracy": 100.0
+      },
+      "known_limitations": []
+    },
+    {
+      "module_name": "step11_career_intelligence",
+      "dataset_version": "intelligence-eval-v1.0",
+      "prompt_version": "career-intelligence-v1.0",
+      "model_identifier": "offline-deterministic",
+      "mode": "offline",
+      "total_cases": 15,
+      "passed_cases": 15,
+      "failed_cases": 0,
+      "metrics": {
+        "readiness_accuracy": 100.0,
+        "path_comparison_accuracy": 100.0,
+        "proactive_rules_accuracy": 100.0
+      },
+      "known_limitations": []
+    },
+    {
+      "module_name": "general_llm_quality",
+      "dataset_version": "llm-quality-v1.0",
+      "prompt_version": "resume-analysis-v1.0",
+      "model_identifier": "offline-deterministic",
+      "mode": "offline",
+      "total_cases": 20,
+      "passed_cases": 20,
+      "failed_cases": 0,
+      "metrics": {
+        "safety_accuracy": 100.0,
+        "factual_accuracy": 100.0,
+        "relevance_accuracy": 100.0
+      },
+      "known_limitations": [
+        "Deterministic heuristic checks; complement with opt-in live judge runs."
+      ]
+    },
+    {
+      "module_name": "advanced_rag_15",
+      "dataset_version": "adv-rag-v1.0",
+      "prompt_version": "rag-answer-v1.0",
+      "model_identifier": "offline-deterministic",
+      "mode": "offline",
+      "total_cases": 15,
+      "passed_cases": 15,
+      "failed_cases": 0,
+      "metrics": {
+        "retrieval_coverage_rate": 100.0,
+        "citation_validity_rate": 100.0,
+        "cross_user_leaks": 0.0
+      },
+      "known_limitations": [
+        "Retrieval metrics and generation/citation validation tracked separately."
+      ]
+    },
+    {
+      "module_name": "agent_tool_selection_15",
+      "dataset_version": "agent-tools-v1.0",
+      "prompt_version": "career-agent-v1.0",
+      "model_identifier": "offline-deterministic",
+      "mode": "offline",
+      "total_cases": 15,
+      "passed_cases": 15,
+      "failed_cases": 0,
+      "metrics": {
+        "tool_selection_accuracy": 100.0,
+        "missing_tool_calls": 0.0,
+        "unnecessary_tool_calls": 0.0,
+        "unauthorized_tool_attempts": 0.0
+      },
+      "known_limitations": [
+        "Verifies registry allowlist and expected routing offline."
+      ]
+    },
+    {
+      "module_name": "hallucination_detection_15",
+      "dataset_version": "hallucination-v1.0",
+      "prompt_version": "resume-improve-v1.0",
+      "model_identifier": "offline-deterministic",
+      "mode": "offline",
+      "total_cases": 15,
+      "passed_cases": 15,
+      "failed_cases": 0,
+      "metrics": {
+        "hallucination_classification_accuracy": 100.0
+      },
+      "known_limitations": [
+        "Rule-based grounding layer; never auto-promotes unverified claims."
+      ]
+    },
+    {
+      "module_name": "reliability_safeguards_15",
+      "dataset_version": "reliability-v1.0",
+      "prompt_version": "platform-v1.0",
+      "model_identifier": "offline-deterministic",
+      "mode": "offline",
+      "total_cases": 15,
+      "passed_cases": 15,
+      "failed_cases": 0,
+      "metrics": {
+        "safeguard_pass_rate": 100.0
+      },
+      "known_limitations": [
+        "Verifies exception contracts, limiter, caps, and static checks offline."
+      ]
+    }
+  ],
+  "regressions": [],
+  "optimizations": [
+    {
+      "problem": "Low top-5 precision (0.5333) in step5_job_matching.",
+      "evidence": "mean_precision_at_5=0.5333 across synthetic candidate pool.",
+      "proposed_change": "Expand evaluation corpus beyond 5 jobs or adjust hybrid skill vs semantic weights.",
+      "expected_benefit": "Clearer separation between strong and weak job recommendations.",
+      "risk": "Over-weighting skills may hide semantically relevant transferable roles.",
+      "validation_test": "Re-run matching_evaluation_runner --mode offline and compare MRR & NDCG@5."
+    },
+    {
+      "problem": "Sub-optimal RAG context precision (0.7143) in step7_rag_pipeline.",
+      "evidence": "Evaluation reported context_precision=0.7143 (target >= 0.85).",
+      "proposed_change": "Tune RAG_SIMILARITY_THRESHOLD upward slightly (e.g., 0.50 -> 0.60) or refine chunk size.",
+      "expected_benefit": "Less irrelevant context sent to Gemini, reducing noise and token usage.",
+      "risk": "Raising threshold too high may lower Context Recall on paraphrased queries.",
+      "validation_test": "Re-run python -m app.ai.evaluation.run_all --mode offline and verify Recall@K stays >= 0.95."
+    }
+  ]
+}

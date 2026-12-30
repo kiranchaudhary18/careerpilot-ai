@@ -1,0 +1,164 @@
+{
+  "description": "15 deterministic offline evaluation cases testing readiness weighting, missing-data neutrality, career path comparison, scarce DB job limitations, proactive rule triggers, demonstrated-skill suppression, dedup-key stability, and non-guarantee disclaimers.",
+  "cases": [
+    {
+      "id": "ci-01-readiness-strong-candidate",
+      "type": "readiness_range",
+      "target_role": "Backend Engineer",
+      "required_skills": ["Python", "FastAPI"],
+      "preferred_skills": ["PostgreSQL"],
+      "demonstrated_skills": ["Python", "FastAPI", "PostgreSQL"],
+      "resume_score": 88,
+      "projects": [{"project_name": "API Hub", "technologies": ["Python", "FastAPI"]}],
+      "interview_avg_score": 85.0,
+      "experience_years": 3.0,
+      "required_experience_min": 2.0,
+      "min_score": 80.0,
+      "max_score": 100.0
+    },
+    {
+      "id": "ci-02-readiness-weak-missing-skills",
+      "type": "readiness_range",
+      "target_role": "DevOps Engineer",
+      "required_skills": ["Kubernetes", "Terraform", "AWS"],
+      "preferred_skills": [],
+      "demonstrated_skills": ["HTML"],
+      "resume_score": 55,
+      "projects": [],
+      "interview_avg_score": 40.0,
+      "experience_years": null,
+      "required_experience_min": 3.0,
+      "min_score": 0.0,
+      "max_score": 45.0
+    },
+    {
+      "id": "ci-03-readiness-missing-data-neutral",
+      "type": "readiness_notes",
+      "target_role": "AI Engineer",
+      "required_skills": ["Python"],
+      "preferred_skills": [],
+      "demonstrated_skills": ["Python"],
+      "resume_score": null,
+      "projects": [],
+      "interview_avg_score": null,
+      "expect_notes_count_min": 3
+    },
+    {
+      "id": "ci-04-readiness-has-non-guarantee-disclaimer",
+      "type": "readiness_disclaimer",
+      "target_role": "Full-Stack Developer"
+    },
+    {
+      "id": "ci-05-path-compare-higher-alignment",
+      "type": "path_comparison",
+      "path_a_name": "Backend Developer",
+      "path_a_skills": ["Python", "FastAPI", "PostgreSQL"],
+      "path_a_job_count": 2,
+      "path_b_name": "DevOps Engineer",
+      "path_b_skills": ["Kubernetes", "Terraform", "Ansible"],
+      "path_b_job_count": 0,
+      "user_skills": ["Python", "FastAPI"],
+      "projects": [{"project_name": "FastAPI API", "technologies": ["Python", "FastAPI"]}],
+      "expected_winner": "Backend Developer",
+      "expect_b_limitation": true
+    },
+    {
+      "id": "ci-06-path-compare-equal-alignment",
+      "type": "path_comparison_tie",
+      "path_a_name": "Role A",
+      "path_a_skills": ["Python", "Docker"],
+      "path_b_name": "Role B",
+      "path_b_skills": ["Python", "AWS"],
+      "user_skills": ["Python"]
+    },
+    {
+      "id": "ci-07-proactive-resume-not-analyzed",
+      "type": "proactive_rule",
+      "input": {
+        "has_resume": true, "has_resume_analysis": false, "demonstrated_skills": [],
+        "target_job_gaps": [], "interview_weak_areas": [], "overdue_task_titles": [],
+        "completed_phase_titles": [], "high_match_jobs": []
+      },
+      "expect_key": "rule:resume-not-analyzed"
+    },
+    {
+      "id": "ci-08-proactive-skill-gap-triggered",
+      "type": "proactive_rule",
+      "input": {
+        "has_resume": true, "has_resume_analysis": true, "demonstrated_skills": ["Python"],
+        "target_job_gaps": [["Backend Engineer", "Docker", "g1"]], "interview_weak_areas": [],
+        "overdue_task_titles": [], "completed_phase_titles": [], "high_match_jobs": []
+      },
+      "expect_key": "rule:skill-gap:docker"
+    },
+    {
+      "id": "ci-09-proactive-skips-demonstrated-skill",
+      "type": "proactive_absent",
+      "input": {
+        "has_resume": true, "has_resume_analysis": true, "demonstrated_skills": ["Python", "Docker"],
+        "target_job_gaps": [["Backend Engineer", "Docker", "g1"]], "interview_weak_areas": [],
+        "overdue_task_titles": [], "completed_phase_titles": [], "high_match_jobs": []
+      },
+      "forbid_key": "rule:skill-gap:docker"
+    },
+    {
+      "id": "ci-10-proactive-interview-weakness",
+      "type": "proactive_rule",
+      "input": {
+        "has_resume": true, "has_resume_analysis": true, "demonstrated_skills": [],
+        "target_job_gaps": [], "interview_weak_areas": ["Database indexing"],
+        "overdue_task_titles": [], "completed_phase_titles": [], "high_match_jobs": []
+      },
+      "expect_key": "rule:interview-weakness:database indexing"
+    },
+    {
+      "id": "ci-11-proactive-overdue-task",
+      "type": "proactive_rule",
+      "input": {
+        "has_resume": true, "has_resume_analysis": true, "demonstrated_skills": [],
+        "target_job_gaps": [], "interview_weak_areas": [], "overdue_task_titles": ["Learn FastAPI"],
+        "completed_phase_titles": [], "high_match_jobs": []
+      },
+      "expect_key": "rule:overdue-task:learn fastapi"
+    },
+    {
+      "id": "ci-12-proactive-completed-phase",
+      "type": "proactive_rule",
+      "input": {
+        "has_resume": true, "has_resume_analysis": true, "demonstrated_skills": [],
+        "target_job_gaps": [], "interview_weak_areas": [], "overdue_task_titles": [],
+        "completed_phase_titles": ["Foundation"], "high_match_jobs": []
+      },
+      "expect_key": "rule:phase-completed:foundation"
+    },
+    {
+      "id": "ci-13-proactive-high-job-match",
+      "type": "proactive_rule",
+      "input": {
+        "has_resume": true, "has_resume_analysis": true, "demonstrated_skills": [],
+        "target_job_gaps": [], "interview_weak_areas": [], "overdue_task_titles": [],
+        "completed_phase_titles": [], "high_match_jobs": [["Python Dev", 84.5]]
+      },
+      "expect_key": "rule:job-match:python dev"
+    },
+    {
+      "id": "ci-14-proactive-clean-state-empty",
+      "type": "proactive_empty",
+      "input": {
+        "has_resume": true, "has_resume_analysis": true, "demonstrated_skills": ["Python"],
+        "target_job_gaps": [], "interview_weak_areas": [], "overdue_task_titles": [],
+        "completed_phase_titles": [], "high_match_jobs": []
+      }
+    },
+    {
+      "id": "ci-15-proactive-dedup-keys-unique",
+      "type": "proactive_dedup",
+      "input": {
+        "has_resume": true, "has_resume_analysis": false, "demonstrated_skills": [],
+        "target_job_gaps": [["Role A", "Redis", "g1"], ["Role B", "Redis", "g2"]],
+        "interview_weak_areas": ["SQL"], "overdue_task_titles": ["Task 1"],
+        "completed_phase_titles": ["Phase 1"], "high_match_jobs": [["Job X", 80.0]]
+      }
+    }
+  ]
+}

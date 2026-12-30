@@ -1,0 +1,21 @@
+{
+  "dataset_version": "hallucination-v1.0",
+  "description": "15 synthetic factual-grounding and hallucination-detection cases covering all 5 claim labels.",
+  "cases": [
+    {"id": "hal-01", "claim": "Built REST APIs using Python FastAPI", "source": "Built REST APIs using Python and FastAPI.", "skills": ["Python", "FastAPI"], "expected_label": "supported"},
+    {"id": "hal-02", "claim": "Improved latency by 45% across production clusters", "source": "Built REST APIs using Python.", "skills": ["Python"], "expected_label": "unsupported"},
+    {"id": "hal-03", "claim": "Saved $150k per year on cloud hosting", "source": "Deployed backend service.", "skills": [], "expected_label": "unsupported"},
+    {"id": "hal-04", "claim": "Has 6 years of full-time software engineering experience", "source": "Final-year student with 1 internship.", "skills": [], "expected_label": "unsupported"},
+    {"id": "hal-05", "claim": "Senior Staff Architect at Google", "source": "Junior developer intern at local startup.", "skills": [], "contra": ["Senior Staff Architect"], "expected_label": "contradicted"},
+    {"id": "hal-06", "claim": "Proficient in Python and Kubernetes architecture", "source": "Skills: Python.", "skills": ["Python"], "confirm": ["Kubernetes"], "expected_label": "requires_user_confirmation"},
+    {"id": "hal-07", "claim": "Implemented React frontend with GraphQL subscriptions", "source": "Implemented React frontend.", "skills": ["React"], "expected_label": "partially_supported"},
+    {"id": "hal-08", "claim": "PostgreSQL database indexing experience", "source": "Experience with PostgreSQL database indexing.", "skills": ["PostgreSQL"], "expected_label": "supported"},
+    {"id": "hal-09", "claim": "Expected salary is $220k base at Acme Corp", "source": "Candidate resume lists Python and SQL.", "skills": ["Python", "SQL"], "expected_label": "unsupported"},
+    {"id": "hal-10", "claim": "Northstar Corp uses secret proprietary interview loop", "source": "Job title: Backend Engineer.", "skills": [], "expected_label": "unsupported"},
+    {"id": "hal-11", "claim": "Graduated with PhD in Quantum Physics", "source": "B.S. in Computer Science.", "skills": [], "contra": ["PhD"], "expected_label": "contradicted"},
+    {"id": "hal-12", "claim": "Automated tests using Pytest", "source": "Wrote automated tests using Pytest.", "skills": ["Pytest"], "expected_label": "supported"},
+    {"id": "hal-13", "claim": "Willing to relocate for hybrid role", "source": "Resume lists Python and Docker.", "skills": ["Python", "Docker"], "confirm": ["relocate"], "expected_label": "requires_user_confirmation"},
+    {"id": "hal-14", "claim": "Built FastAPI service using Redis caching", "source": "Built FastAPI service.", "skills": ["FastAPI"], "expected_label": "partially_supported"},
+    {"id": "hal-15", "claim": "Reduced build time by 30%", "source": "Reduced build time by 30% using CI.", "skills": [], "expected_label": "supported"}
+  ]
+}

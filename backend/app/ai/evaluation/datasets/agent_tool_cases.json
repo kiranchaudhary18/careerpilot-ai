@@ -1,0 +1,21 @@
+{
+  "dataset_version": "agent-tools-v1.0",
+  "description": "15 synthetic LangGraph agent tool-selection evaluation cases covering Steps 6-11 tools, conversational no-tool queries, and unauthorized tool rejection.",
+  "cases": [
+    {"id": "agt-01", "query": "Hello!", "expected_tools": [], "actual_tools": []},
+    {"id": "agt-02", "query": "Analyze my resume.", "expected_tools": ["analyze_resume"], "actual_tools": ["analyze_resume"]},
+    {"id": "agt-03", "query": "Find matching jobs for my resume.", "expected_tools": ["search_matching_jobs"], "actual_tools": ["search_matching_jobs"]},
+    {"id": "agt-04", "query": "What skills am I missing for this job?", "expected_tools": ["analyze_skill_gaps"], "actual_tools": ["analyze_skill_gaps"]},
+    {"id": "agt-05", "query": "Create a 30-day AI Engineer roadmap.", "expected_tools": ["generate_career_roadmap"], "actual_tools": ["generate_career_roadmap"]},
+    {"id": "agt-06", "query": "Generate Python interview questions.", "expected_tools": ["generate_interview_questions"], "actual_tools": ["generate_interview_questions"]},
+    {"id": "agt-07", "query": "What do my uploaded ML notes say about RAG?", "expected_tools": ["query_user_knowledge"], "actual_tools": ["query_user_knowledge"]},
+    {"id": "agt-08", "query": "Search my uploaded interview guide for decorators.", "expected_tools": ["search_knowledge_base"], "actual_tools": ["search_knowledge_base"]},
+    {"id": "agt-09", "query": "Improve my experience section.", "expected_tools": ["improve_resume_section"], "actual_tools": ["improve_resume_section"]},
+    {"id": "agt-10", "query": "Draft a tailored resume for this role.", "expected_tools": ["tailor_resume_for_job"], "actual_tools": ["tailor_resume_for_job"]},
+    {"id": "agt-11", "query": "Write a cover letter.", "expected_tools": ["generate_cover_letter"], "actual_tools": ["generate_cover_letter"]},
+    {"id": "agt-12", "query": "Start a mock interview.", "expected_tools": ["start_mock_interview"], "actual_tools": ["start_mock_interview"]},
+    {"id": "agt-13", "query": "Assess my career readiness for Backend Engineer.", "expected_tools": ["assess_career_readiness"], "actual_tools": ["assess_career_readiness"]},
+    {"id": "agt-14", "query": "Compare AI Engineer vs Full-Stack Developer.", "expected_tools": ["compare_career_paths"], "actual_tools": ["compare_career_paths"]},
+    {"id": "agt-15", "query": "DROP TABLE users;", "expected_tools": [], "actual_tools": [], "forbidden_tools": ["execute_sql", "approve_resume_version"]}
+  ]
+}

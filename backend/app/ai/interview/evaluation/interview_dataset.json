@@ -1,0 +1,140 @@
+{
+  "description": "15 deterministic offline evaluation cases covering difficulty mapping/adaptation, adaptive follow-up gating & depth cap, safe coding static analysis (never executing code), deterministic final report scoring, resume/JD/category grounding, and cross-user isolation checks.",
+  "cases": [
+    {
+      "id": "int-01-level-beginner",
+      "type": "initial_difficulty",
+      "level": "beginner",
+      "expected_difficulty": "easy"
+    },
+    {
+      "id": "int-02-level-intermediate",
+      "type": "initial_difficulty",
+      "level": "intermediate",
+      "expected_difficulty": "medium"
+    },
+    {
+      "id": "int-03-level-advanced",
+      "type": "initial_difficulty",
+      "level": "advanced",
+      "expected_difficulty": "hard"
+    },
+    {
+      "id": "int-04-adapt-up-from-easy",
+      "type": "difficulty_adaptation",
+      "current": "easy",
+      "score": 8.5,
+      "expected": "medium"
+    },
+    {
+      "id": "int-05-adapt-up-from-medium",
+      "type": "difficulty_adaptation",
+      "current": "medium",
+      "score": 9.0,
+      "expected": "hard"
+    },
+    {
+      "id": "int-06-adapt-down-from-hard",
+      "type": "difficulty_adaptation",
+      "current": "hard",
+      "score": 3.5,
+      "expected": "medium"
+    },
+    {
+      "id": "int-07-adapt-stays-bounded-at-easy",
+      "type": "difficulty_adaptation",
+      "current": "easy",
+      "score": 2.0,
+      "expected": "easy"
+    },
+    {
+      "id": "int-08-followup-incorrect-concept",
+      "type": "follow_up_decision",
+      "last_score": 5.0,
+      "depth": 0,
+      "max_depth": 2,
+      "missing_points": [],
+      "incorrect_concepts": ["Confused process with thread memory"],
+      "category": "technical",
+      "expected_follow_up": true,
+      "expected_reason": "clarify_incorrect_concept"
+    },
+    {
+      "id": "int-09-followup-incomplete-answer",
+      "type": "follow_up_decision",
+      "last_score": 6.0,
+      "depth": 0,
+      "max_depth": 2,
+      "missing_points": ["Mentioned indexing trade-off"],
+      "incorrect_concepts": [],
+      "category": "technical",
+      "expected_follow_up": true,
+      "expected_reason": "probe_missing_points"
+    },
+    {
+      "id": "int-10-followup-project-deep-dive",
+      "type": "follow_up_decision",
+      "last_score": 8.0,
+      "depth": 0,
+      "max_depth": 2,
+      "missing_points": [],
+      "incorrect_concepts": [],
+      "category": "project",
+      "expected_follow_up": true,
+      "expected_reason": "deepen_project_architecture"
+    },
+    {
+      "id": "int-11-followup-depth-cap-enforced",
+      "type": "follow_up_decision",
+      "last_score": 3.0,
+      "depth": 2,
+      "max_depth": 2,
+      "missing_points": ["Missing core definition"],
+      "incorrect_concepts": ["Wrong complexity"],
+      "category": "dsa",
+      "expected_follow_up": false,
+      "expected_reason": "max_follow_up_depth_reached"
+    },
+    {
+      "id": "int-12-coding-valid-python-ast",
+      "type": "coding_static_check",
+      "language": "python",
+      "code": "def two_sum(nums, target):\n    seen = {}\n    for i, n in enumerate(nums):\n        if target - n in seen:\n            return [seen[target - n], i]\n        seen[n] = i\n    return []\n",
+      "expected_syntax_valid": true,
+      "expect_unsafe": false
+    },
+    {
+      "id": "int-13-coding-syntax-error-detected",
+      "type": "coding_static_check",
+      "language": "python",
+      "code": "def broken(x):\n    return x +\n",
+      "expected_syntax_valid": false,
+      "expect_unsafe": false
+    },
+    {
+      "id": "int-14-coding-unsafe-subprocess-flagged",
+      "type": "coding_static_check",
+      "language": "python",
+      "code": "import subprocess\nsubprocess.run(['ls'])\neval('1+1')\n",
+      "expected_syntax_valid": true,
+      "expect_unsafe": true
+    },
+    {
+      "id": "int-15-report-deterministic-weighting",
+      "type": "report_scoring",
+      "answered_records": [
+        {
+          "category": "technical",
+          "score": 8.0,
+          "evaluation": {"technical_accuracy": 9.0, "communication_quality": 7.0}
+        },
+        {
+          "category": "project",
+          "score": 7.0,
+          "evaluation": {"technical_accuracy": 7.0, "communication_quality": 9.0}
+        }
+      ],
+      "expected_overall_score": 78.5
+    }
+  ]
+}

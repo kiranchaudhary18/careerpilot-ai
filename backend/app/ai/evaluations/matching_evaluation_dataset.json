@@ -1,0 +1,172 @@
+{
+  "description": "Synthetic IR evaluation dataset for offline semantic retrieval and hybrid matching metrics. Vectors are deterministic 4D concept axes [backend_py, frontend_js, ai_ml, ops_infra] for offline testing only.",
+  "jobs": [
+    {
+      "id": "job-py-fastapi",
+      "title": "Backend Engineer (Python/FastAPI)",
+      "company_name": "SynthBackend Corp",
+      "location": "Remote, US",
+      "employment_type": "Full-time",
+      "experience_min": 2,
+      "experience_max": 5,
+      "required_skills": ["Python", "FastAPI", "PostgreSQL", "Docker"],
+      "preferred_skills": ["Redis", "AWS"],
+      "education_requirements": "Bachelor's degree in Computer Science",
+      "offline_vector": [0.95, 0.1, 0.2, 0.4]
+    },
+    {
+      "id": "job-react-next",
+      "title": "Frontend Developer (React/Next.js)",
+      "company_name": "SynthUI Studio",
+      "location": "San Francisco, CA",
+      "employment_type": "Full-time",
+      "experience_min": 2,
+      "experience_max": 4,
+      "required_skills": ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+      "preferred_skills": ["Playwright"],
+      "education_requirements": "Bachelor's degree",
+      "offline_vector": [0.1, 0.96, 0.05, 0.1]
+    },
+    {
+      "id": "job-ai-entry",
+      "title": "Entry-Level AI Engineer",
+      "company_name": "SynthAI Labs",
+      "location": "Remote",
+      "employment_type": "Full-time",
+      "experience_min": 0,
+      "experience_max": 2,
+      "required_skills": ["Python", "Machine Learning", "SQL"],
+      "preferred_skills": ["FastAPI", "pgvector"],
+      "education_requirements": "Bachelor's degree in CS or Data Science",
+      "offline_vector": [0.55, 0.05, 0.95, 0.15]
+    },
+    {
+      "id": "job-fullstack",
+      "title": "Full-Stack Engineer",
+      "company_name": "SynthStack Systems",
+      "location": "Remote, US",
+      "employment_type": "Full-time",
+      "experience_min": 2,
+      "experience_max": 5,
+      "required_skills": ["Python", "React", "TypeScript", "PostgreSQL"],
+      "preferred_skills": ["FastAPI", "Docker"],
+      "education_requirements": "Bachelor's degree",
+      "offline_vector": [0.75, 0.72, 0.15, 0.25]
+    },
+    {
+      "id": "job-py-intern",
+      "title": "Remote Python Developer Intern",
+      "company_name": "SynthLearn Inc",
+      "location": "Remote",
+      "employment_type": "Internship",
+      "experience_min": 0,
+      "experience_max": 1,
+      "required_skills": ["Python", "SQL", "Git"],
+      "preferred_skills": ["FastAPI"],
+      "education_requirements": "Pursuing Bachelor's degree",
+      "offline_vector": [0.82, 0.1, 0.3, 0.1]
+    },
+    {
+      "id": "job-devops",
+      "title": "Cloud DevOps Engineer",
+      "company_name": "SynthInfra Corp",
+      "location": "Seattle, WA",
+      "employment_type": "Full-time",
+      "experience_min": 4,
+      "experience_max": 7,
+      "required_skills": ["Kubernetes", "Terraform", "AWS", "Linux"],
+      "preferred_skills": ["Docker", "Python"],
+      "education_requirements": "Bachelor's degree",
+      "offline_vector": [0.25, 0.05, 0.05, 0.98]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "cand-backend-py",
+      "profile": {
+        "technical_skills": ["Python", "FastAPI", "PostgreSQL", "Docker", "Git"],
+        "soft_skills": ["Communication"],
+        "experience_entries": [{"job_title": "Software Engineer", "duration": "2022 - 2025"}],
+        "internship_entries": [],
+        "education": [{"degree": "B.S.", "field_of_study": "Computer Science"}],
+        "projects": [],
+        "certifications": [],
+        "career_interests": ["Backend APIs"],
+        "estimated_professional_years": 3.0,
+        "has_internship_experience": false,
+        "has_project_experience": false
+      },
+      "offline_vector": [0.94, 0.12, 0.2, 0.38],
+      "relevant_grades": {
+        "job-py-fastapi": 3,
+        "job-fullstack": 2,
+        "job-py-intern": 1,
+        "job-ai-entry": 1
+      },
+      "expected_skill_checks": {
+        "job-py-fastapi": {
+          "matching": ["Python", "FastAPI", "PostgreSQL", "Docker"],
+          "missing_required": []
+        },
+        "job-devops": {
+          "matching": ["Docker", "Python"],
+          "missing_required": ["Kubernetes", "Terraform", "AWS", "Linux"]
+        }
+      }
+    },
+    {
+      "id": "cand-frontend-react",
+      "profile": {
+        "technical_skills": ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML"],
+        "soft_skills": ["Design Collaboration"],
+        "experience_entries": [{"job_title": "Frontend Developer", "duration": "2022 - 2025"}],
+        "internship_entries": [],
+        "education": [{"degree": "B.S.", "field_of_study": "Software Engineering"}],
+        "projects": [],
+        "certifications": [],
+        "career_interests": ["Frontend Engineering"],
+        "estimated_professional_years": 3.0,
+        "has_internship_experience": false,
+        "has_project_experience": false
+      },
+      "offline_vector": [0.08, 0.97, 0.05, 0.08],
+      "relevant_grades": {
+        "job-react-next": 3,
+        "job-fullstack": 2
+      },
+      "expected_skill_checks": {
+        "job-react-next": {
+          "matching": ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+          "missing_required": []
+        }
+      }
+    },
+    {
+      "id": "cand-fresher-ai",
+      "profile": {
+        "technical_skills": ["Python", "Machine Learning", "SQL", "Git"],
+        "soft_skills": [],
+        "experience_entries": [],
+        "internship_entries": [{"job_title": "Data Science Intern", "duration": "Summer 2025"}],
+        "education": [{"degree": "B.Tech", "field_of_study": "Computer Science"}],
+        "projects": [{"project_name": "Resume Classifier", "description": "NLP project"}],
+        "certifications": [],
+        "career_interests": ["AI Engineering", "Python Internships"],
+        "estimated_professional_years": null,
+        "has_internship_experience": true,
+        "has_project_experience": true
+      },
+      "offline_vector": [0.58, 0.05, 0.92, 0.12],
+      "relevant_grades": {
+        "job-ai-entry": 3,
+        "job-py-intern": 2
+      },
+      "expected_skill_checks": {
+        "job-ai-entry": {
+          "matching": ["Python", "Machine Learning", "SQL"],
+          "missing_required": []
+        }
+      }
+    }
+  ]
+}
