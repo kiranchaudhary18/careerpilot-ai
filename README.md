@@ -275,4 +275,5 @@ flowchart LR
     BE --> PG[("PostgreSQL 16 + pgvector")]
 ```
 #   c a r e e r p i l o t - a i  
+ #   c a r e e r p i l o t - a i  
  
