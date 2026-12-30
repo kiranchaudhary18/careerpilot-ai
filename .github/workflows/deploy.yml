@@ -1,0 +1,53 @@
+# Safe manual deployment TEMPLATE — CANNOT accidentally deploy or publish.
+# Configure hosting provider credentials in GitHub Secrets and replace the
+# placeholder deploy step before enabling live deployments.
+name: Backend Deploy (Template)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_deploy:
+        description: "Type DEPLOY to acknowledge manual production deployment"
+        required: true
+        default: "NO"
+      target_env:
+        description: "Target environment"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - staging
+          - production
+
+permissions:
+  contents: read
+
+jobs:
+  guard-and-template:
+    name: Pre-deploy Safety Gate
+    runs-on: ubuntu-latest
+    if: ${{ inputs.confirm_deploy == 'DEPLOY' }}
+    environment: ${{ inputs.target_env }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required deployment secrets exist (values never printed)
+        env:
+          HAS_DB_URL: ${{ secrets.DATABASE_URL != '' }}
+          HAS_SECRET_KEY: ${{ secrets.SECRET_KEY != '' }}
+          HAS_GEMINI_KEY: ${{ secrets.GEMINI_API_KEY != '' }}
+        run: |
+          echo "DATABASE_URL configured: $HAS_DB_URL"
+          echo "SECRET_KEY configured: $HAS_SECRET_KEY"
+          echo "GEMINI_API_KEY configured: $HAS_GEMINI_KEY"
+          if [ "$HAS_DB_URL" != "true" ] || [ "$HAS_SECRET_KEY" != "true" ]; then
+            echo "Missing required secrets. Aborting deployment safely."
+            exit 1
+          fi
+
+      - name: Provider deployment placeholder
+        run: |
+          echo "No hosting provider configured yet."
+          echo "See backend/DEPLOYMENT_GUIDE.md to wire your container registry & deploy step."
+          exit 0
