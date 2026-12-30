@@ -33,6 +33,8 @@ _EXPENSIVE_PATH_FRAGMENTS = (
 _AUTH_PATHS = (
     "/api/v1/auth/login",
     "/api/v1/auth/register",
+    "/api/v1/auth/forgot-password",
+    "/api/v1/auth/reset-password",
 )
 
 _HEALTH_PATHS = (

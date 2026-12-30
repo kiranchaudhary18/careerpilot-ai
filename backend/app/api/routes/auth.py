@@ -9,12 +9,22 @@ from sqlalchemy.orm import Session
 from app.api.dependencies.auth import get_current_user, get_token_payload
 from app.db.session import get_db
 from app.models.user import User
-from app.schemas.auth import MessageResponse, RegisterRequest, TokenResponse
+from app.schemas.auth import (
+    ChangePasswordRequest,
+    ForgotPasswordRequest,
+    MessageResponse,
+    RegisterRequest,
+    ResetPasswordWithOTPRequest,
+    TokenResponse,
+)
 from app.schemas.user import UserResponse
 from app.services.auth_service import (
     authenticate_user,
+    change_user_password,
     issue_token_for_user,
     register_user,
+    request_password_reset_otp,
+    reset_password_with_otp,
     revoke_token,
 )
 
@@ -86,4 +96,56 @@ def logout(
     return MessageResponse(
         status="success",
         message="Successfully logged out and revoked access token",
+    )
+
+
+@router.post(
+    "/change-password",
+    response_model=MessageResponse,
+    summary="Change password using the current password",
+)
+def change_password(
+    payload: ChangePasswordRequest,
+    current_user: Annotated[User, Depends(get_current_user)],
+    db: Annotated[Session, Depends(get_db)],
+) -> MessageResponse:
+    """Verify the authenticated user's current password and save a new password."""
+    change_user_password(db, current_user, payload)
+    return MessageResponse(
+        status="success",
+        message="Password updated successfully",
+    )
+
+
+@router.post(
+    "/forgot-password",
+    response_model=MessageResponse,
+    summary="Send a 6-digit password reset OTP to email",
+)
+def forgot_password(
+    payload: ForgotPasswordRequest,
+    db: Annotated[Session, Depends(get_db)],
+) -> MessageResponse:
+    """Generate and email a single-use 6-digit OTP when the account exists."""
+    request_password_reset_otp(db, str(payload.email))
+    return MessageResponse(
+        status="success",
+        message="If an account exists with this email, a 6-digit verification code has been sent.",
+    )
+
+
+@router.post(
+    "/reset-password",
+    response_model=MessageResponse,
+    summary="Reset password using an emailed 6-digit OTP",
+)
+def reset_password(
+    payload: ResetPasswordWithOTPRequest,
+    db: Annotated[Session, Depends(get_db)],
+) -> MessageResponse:
+    """Verify the 6-digit OTP and activate the user's new password."""
+    reset_password_with_otp(db, payload)
+    return MessageResponse(
+        status="success",
+        message="Your password has been reset successfully. You can now sign in.",
     )

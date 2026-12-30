@@ -40,6 +40,17 @@ class Settings(BaseSettings):
     rate_limit_auth_per_minute: int = Field(default=15, ge=1)
     redis_url: str | None = None
 
+    # SMTP Email & Password Reset OTP settings (strictly backend-only)
+    smtp_host: str | None = None
+    smtp_port: int = Field(default=587, ge=1, le=65535)
+    smtp_secure: bool = False
+    smtp_user: str | None = None
+    smtp_password: str | None = None
+    smtp_from: str | None = None
+    password_reset_otp_expire_minutes: int = Field(default=10, ge=1, le=60)
+    password_reset_otp_max_attempts: int = Field(default=5, ge=1, le=10)
+    password_reset_otp_cooldown_seconds: int = Field(default=60, ge=0, le=600)
+
     # Observability & API exposure
     log_level: str = "INFO"
     expose_docs: bool = True
@@ -247,6 +258,18 @@ class Settings(BaseSettings):
             return False
         cleaned = self.gemini_api_key.strip()
         return bool(cleaned) and cleaned != "your_gemini_api_key"
+
+    @property
+    def is_smtp_configured(self) -> bool:
+        """Return True when SMTP host, user, and password are configured."""
+        return bool(
+            self.smtp_host
+            and self.smtp_host.strip()
+            and self.smtp_user
+            and self.smtp_user.strip()
+            and self.smtp_password
+            and self.smtp_password.strip()
+        )
 
 
 @lru_cache

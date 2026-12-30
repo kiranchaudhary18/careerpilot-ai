@@ -34,10 +34,11 @@ from app.models.job_match import JobMatch
 from app.models.resume import Resume, RevokedToken
 from app.models.resume_analysis import ResumeAnalysis
 from app.models.resume_version import ResumeVersion
-from app.models.user import User
+from app.models.user import PasswordResetOTP, User
 
 __all__ = [
     "User",
+    "PasswordResetOTP",
     "Resume",
     "RevokedToken",
     "ResumeAnalysis",
